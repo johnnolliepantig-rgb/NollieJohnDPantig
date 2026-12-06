@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Website | SDIHS</title>
+
+<style>
+/* ===== BODY ===== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #0a0e2a;
+    color: white;
+}
+
+/* ===== HEADER ===== */
+header {
+    background-color: #e62429;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-bottom: 5px solid #1b3ea6;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+    letter-spacing: 5px;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+/* ===== TOP NAV ===== */
+ul.navbar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #1b3ea6;
+    display: flex;
+    border-bottom: 3px solid #e62429;
+}
+
+ul.navbar li {
+    position: relative;
+}
+
+ul.navbar li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+ul.navbar li a:hover {
+    background-color: #e62429;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #121a4a;
+    min-width: 180px;
+    border: 2px solid #e62429;
+    z-index: 100;
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    font-weight: normal;
+}
+
+.dropdown-content a:hover {
+    background-color: #e62429;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* ===== CONTAINER + SIDEBAR ===== */
+.container {
+    display: flex;
+    min-height: 450px;
+}
+
+nav.sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    background-color: #121a4a;
+    padding: 20px;
+    border-right: 3px solid #e62429;
+}
+
+nav.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav.sidebar li {
+    margin-bottom: 20px;
+}
+
+nav.sidebar a {
+    display: block;
+    color: white;
+    font-weight: bold;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 10px;
+    background-color: #1b3ea6;
+    border-left: 5px solid #e62429;
+}
+
+nav.sidebar a:hover {
+    background-color: #e62429;
+}
+
+nav.sidebar a.active {
+    background-color: #e62429;
+    border-left: 5px solid white;
+}
+
+/* ===== CONTENT ===== */
+#content {
+    flex: 1;
+    padding: 20px;
+    min-width: 0;
+}
+
+#content h2 {
+    color: #ff6b70;
+}
+
+#content p {
+    line-height: 1.6;
+}
+
+#content a {
+    color: #ff6b70;
+    font-weight: bold;
+}
+
+#content img {
+    width: 250px;
+    max-width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border: 8px ridge #e62429;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #e62429;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-top: 5px solid #1b3ea6;
+}
+
+/* ===== MOBILE ===== */
+@media screen and (max-width: 600px) {
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    ul.navbar li a {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .dropdown-content {
+        min-width: 140px;
+    }
+
+    nav.sidebar {
+        width: 115px;
+        padding: 10px;
+    }
+
+    nav.sidebar a {
+        font-size: 12px;
+    }
+
+    #content {
+        padding: 12px;
+    }
+
+    #content img {
+        width: 180px;
+        height: 180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <h1>🕸️ SDIHS 🕷️</h1>
+    <p>My Spider-Man Themed Personal Website</p>
+</header>
+
+<!-- ===== TOP NAV BAR ===== -->
+<ul class="navbar">
+    <li><a href="#" onclick="loadContent('welcome'); return false;">Home</a></li>
+    <li><a href="#" onclick="loadContent('term1'); return false;">Term 1</a></li>
+
+    <li class="dropdown">
+        <a href="#" onclick="loadContent('term2'); return false;">Term 2</a>
+        <div class="dropdown-content">
+            <a href="working with element.html">Act1</a>
+            <a href="wwa.html">Act2</a>
+            <a href="images.html">Act3</a>
+            <a href="border.html">Act4</a>
+            <a href="link.html">Act5</a>
+            <a href="link.html">Act6</a>
+            <a href="list.html">Act7</a>
+            <a href="table.html">Act8</a>
+            <a href="allign.html">Act9</a>
+            <a href="animations.html">Act10</a>
+            <a href="nav4.html">Act11</a>
+            <a href="navweb.html">Act12</a>
+            <a href="n.html">Act13</a>
+            <a href="n.html">Act14</a>
+        </div>
+    </li>
+
+    <li><a href="#" onclick="loadContent('term3'); return false;">Term 3</a></li>
+    <li><a href="#" onclick="loadContent('about'); return false;">About</a></li>
+</ul>
+
+<div class="container">
+
+    <!-- ===== SIDE NAV BAR ===== -->
+    <nav class="sidebar">
+        <ul>
+            <li><a id="side-home" onclick="loadContent('home')">Content</a></li>
+            <li><a id="side-mission" onclick="loadContent('mission')">Mission</a></li>
+            <li><a id="side-info1" onclick="loadContent('info1')">Vision</a></li>
+            <li><a id="side-info2" onclick="loadContent('info2')">Core Values</a></li>
+            <li><a id="side-info3" onclick="loadContent('info3')">Philosophy</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div id="content"></div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>&copy; Batang santo likas na mabait, matalino, at aktibo</p>
+</footer>
+
+<script>
+// This function highlights the sidebar button that is clicked
+function setActive(section) {
+    var links = document.querySelectorAll('.sidebar a');
+
+    for (var i = 0; i < links.length; i++) {
+        links[i].classList.remove('active');
+    }
+
+    var current = document.getElementById('side-' + section);
+    if (current) {
+        current.classList.add('active');
+    }
+}
+
+// This function changes the text in the main content
+function loadContent(section) {
+    var content = document.getElementById('content');
+
+    if (section === 'welcome') {
+        content.innerHTML = `
+            <h2>Welcome to my personal website!</h2>
+            <p>Thank you for visiting. Use the menu above and on the left to explore my website.</p>
+        `;
+    }
+    else if (section === 'home') {
+        content.innerHTML = `
+            <img src="me2.jpeg" alt="My picture">
+            <h2>I am Nollie Pantig from 10-Pulag</h2>
+            <p>This is my personal website project.</p>
+        `;
+    }
+    else if (section === 'mission') {
+        content.innerHTML = `
+            <h2>Mission</h2>
+            <p>TO PROTECT AND PROMOTE THE RIGHT OF EVERY FILIPINO TO QUALITY, EQUITABLE, CULTURE-BASED AND COMPLETE BASIC EDUCATION WHERE:</p>
+            <p>• Students learn in a child-friendly, gender-sensitive, safe, and motivating environment</p>
+            <p>• Teachers facilitate learning and constantly nurture every learner</p>
+            <p>• Administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning to happen</p>
+            <p>• Family, community, and other stakeholders are actively engaged and share responsibility to developing life-long learners.</p>
+        `;
+    }
+    else if (section === 'info1') {
+        content.innerHTML = `
+            <h2>Vision</h2>
+            <p>We dream of Filipinos who passionately love their country and whose competencies and values enable them to realize their full potential and contribute meaningfully to building the nation.</p>
+            <p>We are learner-centered public institution that is itself constantly learning and building its capacity to pursue its mission.</p>
+        `;
+    }
+    else if (section === 'info2') {
+        content.innerHTML = `
+            <h2>Core Values</h2>
+            <p>Maka-Diyos</p>
+            <p>Maka-tao</p>
+            <p>Makakalikasan</p>
+            <p>Makabansa</p>
+        `;
+    }
+    else if (section === 'info3') {
+        content.innerHTML = `
+            <h2>Philosophy</h2>
+            <p>The philosophies shape the principles that guide teaching and learning in the Philippines' education system.</p>
+            <p>Perennialism</p>
+            <p>Progressivism</p>
+            <p>Reconstructionism</p>
+            <p>Existentialism</p>
+            <p>Pragmatism</p>
+            <p>Rationalism</p>
+            <p>Utilitarianism</p>
+            <p>Empiricism</p>
+        `;
+    }
+    else if (section === 'term1') {
+        content.innerHTML = `
+            <h2>Term 1</h2>
+            <p>Visual arts.</p>
+        `;
+    }
+    else if (section === 'term2') {
+        content.innerHTML = `
+            <h2>Term 2</h2>
+            <p>HTML stands for HyperText Markup Language. It is the standard coding language used to create and structure content on the World Wide Web.</p>
+            <p>Select an Activity from the Term 2 dropdown menu above.</p>
+        `;
+    }
+    else if (section === 'term3') {
+        content.innerHTML = `
+            <h2>Term 3</h2>
+            <p>Coming soon...</p>
+        `;
+    }
+    else if (section === 'about') {
+        content.innerHTML = `
+            <h2>About</h2>
+            <p><a href="https://www.facebook.com/share/1BpqMzftRu/" target="_blank">Nollie Pantig</a></p>
+        `;
+    }
+
+    setActive(section);
+}
+
+// Show the welcome page when the website opens
+loadContent('welcome');
+</script>
+
+</body>
+</html>
