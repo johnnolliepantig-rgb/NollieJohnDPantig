@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDIHS | Learning Portal</title>
+
+<style>
+* { box-sizing: border-box; }
+body { font-family: 'Poppins', Arial, sans-serif; margin: 0; background-color: #FFF0F6; color: #593C50; }
+
+header { background: linear-gradient(120deg, #F65CC5, #F9A8D4); color: white; text-align: center; padding: 22px; box-shadow: 0 3px 10px rgba(150, 70, 120, 0.15); }
+header h1 { margin: 0; font-size: 30px; letter-spacing: 3px; }
+header p  { margin: 5px 0 0; font-size: 12px; letter-spacing: 2px; }
+
+ul.navbar { list-style: none; margin: 0; padding: 0; background-color: #F9C9E5; display: flex; flex-wrap: nowrap; overflow-x: auto; box-shadow: 0 2px 5px rgba(120, 60, 100, 0.08); }
+ul.navbar li { flex: 1 1 auto; }
+ul.navbar a { white-space: nowrap; display: block; color: #663C57; text-align: center; padding: 14px 20px; text-decoration: none; cursor: pointer; font-size: 14px; transition: 0.3s; }
+ul.navbar a:hover, ul.navbar a.active { background-color: #EC70BB; color: white; }
+
+.container { display: flex; min-height: 450px; align-items: stretch; }
+
+nav.sidebar { width: 220px; flex-shrink: 0; background-color: #E9D5F2; padding: 20px 15px; box-shadow: 2px 0 8px rgba(100, 50, 90, 0.08); }
+.sidebar-title { font-size: 11px; font-weight: bold; color: #946A91; letter-spacing: 1.5px; margin: 5px 10px 18px; }
+nav.sidebar ul { list-style: none; padding: 0; margin: 0; }
+nav.sidebar li { margin-bottom: 10px; }
+nav.sidebar a { display: block; color: #593C60; font-size: 14px; font-weight: 600; cursor: pointer; padding: 13px 12px; border-radius: 9px; transition: 0.3s; }
+nav.sidebar a:hover, nav.sidebar a.active { background-color: #F8C4E2; color: #A83D80; padding-left: 19px; }
+
+#content { flex: 1; padding: 25px; min-width: 0; }
+#content h2 { color: #A83D80; margin-top: 0; font-size: 24px; }
+#content h3 { color: #B34D91; }
+#content p, #content li { line-height: 1.7; font-size: 14px; }
+#content a  { color: #D94C9E; text-decoration: none; font-weight: bold; word-break: break-word; }
+#content a:hover { text-decoration: underline; }
+#content ul, #content ol { padding-left: 22px; }
+#content sup a { font-size: 11px; }
+.note { font-size: 12px; color: #896B7F; }
+
+.welcome-banner { background: linear-gradient(120deg, #F9C9E5, #FCE4F1); padding: 25px; border-radius: 15px; margin-bottom: 22px; box-shadow: 0 3px 10px rgba(150, 70, 120, 0.08); }
+.welcome-banner h2 { margin-bottom: 8px; }
+.welcome-banner p  { color: #80566F; margin-bottom: 0; }
+
+.content-card { background: white; padding: 20px; border-radius: 13px; border: 1px solid #FBE0EF; box-shadow: 0 3px 12px rgba(150, 80, 120, 0.09); }
+
+.learning-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin-top: 15px; }
+.learning-card { background: white; padding: 20px; border-radius: 13px; border: 1px solid #FBE0EF; box-shadow: 0 3px 10px rgba(150, 80, 120, 0.08); cursor: pointer; transition: 0.3s; }
+.learning-card:hover { transform: translateY(-4px); background-color: #FFF8FC; }
+.learning-card .icon { font-size: 28px; margin-bottom: 8px; }
+.learning-card h3 { margin: 5px 0; font-size: 16px; }
+#content .learning-card p { color: #896B7F; font-size: 12px; margin-bottom: 0; }
+
+footer { background-color: #F65CC5; color: white; text-align: center; padding: 13px; border-top: 3px solid #F9A8D4; }
+footer p { margin: 5px; font-size: 12px; }
+
+@media screen and (max-width: 600px) {
+    header { padding: 17px; }
+    header h1 { font-size: 24px; }
+    header p  { font-size: 10px; }
+    ul.navbar { overflow-x: visible; }
+    ul.navbar li { flex: 1 1 0; display: flex; }
+    ul.navbar a { width: 100%; display: flex; align-items: center; justify-content: center; white-space: normal; padding: 10px 3px; font-size: 9.5px; line-height: 1.2; }
+    .container { min-height: 320px; }
+    nav.sidebar { width: 135px; padding: 12px 8px; }
+    .sidebar-title { font-size: 9px; margin: 5px; }
+    nav.sidebar a { font-size: 11px; padding: 11px 7px; }
+    nav.sidebar a:hover, nav.sidebar a.active { padding-left: 10px; }
+    #content { padding: 15px; }
+    #content h2 { font-size: 19px; }
+    #content p, #content li { font-size: 12px; }
+    .welcome-banner { padding: 17px; }
+    .content-card { padding: 14px; }
+    .learning-grid { grid-template-columns: 1fr; gap: 10px; }
+    .learning-card { padding: 14px; }
+    footer { padding: 12px 5px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SDIHS</h1>
+    <p>LEARNING MANAGEMENT PORTAL</p>
+</header>
+
+<ul class="navbar">
+    <li><a data-section="home">Home</a></li>
+    <li><a data-section="content">Content</a></li>
+    <li><a data-section="information">Information</a></li>
+    <li><a data-section="activities">Activities</a></li>
+    <li><a data-section="assessment">Assessment</a></li>
+    <li><a data-section="enrichment">Enrichment Activities</a></li>
+    <li><a data-section="about">About</a></li>
+</ul>
+
+<div class="container">
+
+    <nav class="sidebar">
+        <p class="sidebar-title">LEARNING MENU</p>
+        <ul>
+            <li><a data-section="standard">Perform Standard</a></li>
+            <li><a data-section="lessons">Content</a></li>
+            <li><a data-section="competencies">Learning Competencies</a></li>
+            <li><a data-section="reference">Reference</a></li>
+        </ul>
+    </nav>
+
+    <main id="content"></main>
+
+</div>
+
+<footer>
+    <p>&copy; Batang Santo Ilokas na mabait, matalino, at aktibo</p>
+</footer>
+
+<script>
+/* ===== REFERENCES ===== */
+const refs = [
+    ['Department of Education. <em>Revised Senior High School Curriculum: Computer Systems Servicing</em>.', 'https://www.deped.gov.ph/wp-content/uploads/Computer-Systems-Servicing.pdf'],
+    ['Department of Education. <em>K to 12 ICT – Computer Systems Servicing (NC II) Curriculum Guide</em> (May 2016). Learning Resource Management and Development System (LRMDS).', 'https://lrmds.deped.gov.ph/detail/14540'],
+    ['Department of Education. <em>K to 12 TLE ICT – Computer Hardware Servicing Curriculum Guide, Grades 7–10</em> (December 2013).', 'https://www.slideshare.net/slideshow/deped-tle-computer-hardware-servicing-curriculum-guide-grade-710/33829152']
+];
+const cite = n => '<sup><a href="#" data-section="reference">[' + n + ']</a></sup>';
+
+const soon = '<p>Coming soon...</p>';
+
+const sections = {
+    content: {
+        title: 'Content: Introduction to Computer Systems Servicing',
+        body:
+            '<p>Computer Systems Servicing is a specialization under Information and Communications Technology (ICT). It covers installing and maintaining computer systems, as well as repairing them.' + cite(2) + '</p>' +
+            '<h3>Career Opportunities</h3>' +
+            '<p>Learners explore the kinds of jobs available in computer systems servicing. Skills are measured against TESDA Training Regulations and the NC II qualification.' + cite(2) + '</p>' +
+            '<h3>Business Opportunities</h3>' +
+            '<ul>' +
+                '<li>Services costing and consulting</li>' +
+                '<li>Computer repair shop</li>' +
+                '<li>Repair services</li>' +
+                '<li>Computer accessories and parts retail</li>' +
+            '</ul>' +
+            '<p>Learners may also explore entrepreneurship, freelancing, and managed IT services in the IT industry.' + cite(1) + '</p>'
+    },
+    information: {
+        title: 'Information',
+        body:
+            '<p>This quarter introduces the course: its relevance, basic concepts, and the career and business opportunities in computer systems servicing.' + cite(3) + '</p>' +
+            '<p>Related topics in the curriculum include trends, tools, equipment and materials, and OHS standards with 5S/8S principles.' + cite(1) + '</p>'
+    },
+    activities: {
+        title: 'Activities',
+        body:
+            '<ol>' +
+                '<li>List three jobs and three businesses you can start in computer systems servicing.</li>' +
+                '<li>Interview a local computer repair shop owner about services and costing.</li>' +
+                '<li>Make a poster showing career and business opportunities in your town.</li>' +
+            '</ol>'
+    },
+    assessment: {
+        title: 'Assessment',
+        body:
+            '<ol>' +
+                '<li>What is Computer Systems Servicing?</li>' +
+                '<li>Give two business opportunities in this field.</li>' +
+                '<li>Why is it important to know the career opportunities before choosing a specialization?</li>' +
+            '</ol>'
+    },
+    enrichment: {
+        title: 'Enrichment Activities',
+        body:
+            '<p>Research a TESDA NC II qualification related to computer systems servicing and report the requirements to the class.</p>'
+    },
+
+    standard: {
+        title: 'Perform Standard',
+        body:
+            '<h3>Content Standard</h3>' +
+            '<p>The learners demonstrate an understanding of the concepts of career opportunities in computer systems servicing.</p>' +
+            '<p class="note">Performance standard: copy the exact wording from your curriculum guide ' + cite(2) + '</p>'
+    },
+    lessons: {
+        title: 'Content',
+        body:
+            '<ul>' +
+                '<li>Introduction to Computer Systems Servicing</li>' +
+                '<li>Career Opportunities</li>' +
+                '<li>Business Opportunities</li>' +
+            '</ul>' + cite(1)
+    },
+    competencies: {
+        title: 'Learning Competencies',
+        body:
+            '<p>1. Discuss career and business opportunities in computer systems servicing.' + cite(1) + '</p>'
+    },
+    reference: {
+        title: 'Reference',
+        body: '<ol>' + refs.map(r => '<li>' + r[0] + ' <a href="' + r[1] + '" target="_blank" rel="noopener">' + r[1] + '</a></li>').join('') + '</ol>'
+    },
+
+    about: {
+        title: 'About',
+        body: '<p>Welcome to the SDIHS Learning Portal.</p>' +
+              '<p>Created by: <a href="https://www.facebook.com/share/1BpqMzftRu/" target="_blank" rel="noopener">Nollie Pantig</a></p>'
+    }
+};
+
+const cards = [
+    ['📚', 'Learning Content', 'Explore the lessons and educational materials.', 'content'],
+    ['📝', 'Activities', 'Access your activities and learning tasks.', 'activities'],
+    ['🎯', 'Competencies', 'Discover the learning objectives and competencies.', 'competencies'],
+    ['📖', 'References', 'Find the references and resources for your lessons.', 'reference']
+];
+
+const content = document.getElementById('content');
+
+function homeHTML() {
+    const cardHTML = cards.map(([icon, title, text, target]) =>
+        '<div class="learning-card" data-section="' + target + '">' +
+            '<div class="icon">' + icon + '</div>' +
+            '<h3>' + title + '</h3>' +
+            '<p>' + text + '</p>' +
+        '</div>'
+    ).join('');
+
+    return '<div class="welcome-banner">' +
+               '<h2>Welcome, Grade 9 Students!</h2>' +
+               '<p>Welcome to the SDIHS Learning Portal. Explore your lessons, activities, and learning materials in one place.</p>' +
+           '</div>' +
+           '<h2>Explore Your Learning Materials</h2>' +
+           '<p>Choose a section below to begin your learning journey.</p>' +
+           '<div class="learning-grid">' + cardHTML + '</div>';
+}
+
+function loadContent(name) {
+    if (name === 'home' || !sections[name]) {
+        content.innerHTML = homeHTML();
+        name = 'home';
+    } else {
+        const s = sections[name];
+        content.innerHTML = '<div class="content-card"><h2>' + s.title + '</h2>' + s.body + '</div>';
+    }
+    document.querySelectorAll('ul.navbar a, nav.sidebar a').forEach(a =>
+        a.classList.toggle('active', a.dataset.section === name)
+    );
+}
+
+document.addEventListener('click', function (e) {
+    const el = e.target.closest('[data-section]');
+    if (el) {
+        e.preventDefault();
+        loadContent(el.dataset.section);
+    }
+});
+
+loadContent('home');
+</script>
+
+</body>
+</html>
